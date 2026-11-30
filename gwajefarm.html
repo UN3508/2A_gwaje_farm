@@ -106,13 +106,37 @@ a.mat{color:#2a72b5}
 #toasts{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:20;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none}
 .toast{background:rgba(59,42,26,.92);color:#fff;padding:8px 14px;border-radius:12px;font-family:"Jua",sans-serif;font-size:15px;animation:tin .25s ease}
 @keyframes tin{from{opacity:0;transform:translateY(10px)}}
-#help{position:fixed;inset:0;z-index:30;background:rgba(40,30,20,.45);display:none;align-items:center;justify-content:center;padding:16px}
-#help.open{display:flex}
-.helpbox{background:var(--paper);border:4px solid var(--wood);border-radius:20px;box-shadow:0 6px 0 var(--wood-d);max-width:480px;width:100%;padding:20px 22px;max-height:calc(100vh - 32px);overflow:auto}
-.helpbox h2{font-family:"Jua",sans-serif;font-weight:normal;margin:0 0 10px;font-size:26px}
-.loop{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-family:"Jua",sans-serif;font-size:14px;margin:8px 0 12px}
-.loop span{background:#fff1b8;border:2px solid var(--line);border-radius:10px;padding:3px 8px}
-.helpbox ol{padding-left:20px;line-height:1.6;margin:0 0 14px}
+/* Guide (wooden farm sign) */
+.guide-open{cursor:pointer;font-size:16px}
+.guide-open:active{transform:translateY(2px);box-shadow:0 1px 0 var(--wood-d)}
+#help{position:fixed;inset:0;z-index:30;background:rgba(40,30,20,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:24px}
+#help.open{display:flex;animation:gfade .2s ease}
+@keyframes gfade{from{opacity:0}}
+.gboard{position:relative;width:600px;max-width:100%;max-height:calc(100vh - 48px);display:flex;padding:14px;border-radius:20px;
+  background:repeating-linear-gradient(0deg,#a8703f 0 22px,#9c6636 22px 24px,#b07a48 24px 46px,#9c6636 46px 48px);
+  border:4px solid var(--wood-d);box-shadow:0 7px 0 #4f2f14,0 16px 40px rgba(0,0,0,.35);animation:gpop .38s cubic-bezier(.3,1.4,.5,1)}
+@keyframes gpop{from{opacity:0;transform:translateY(-28px) scale(.92)}}
+.gnail{position:absolute;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f1e4c8,#8b7458 70%);box-shadow:0 1px 0 #4f2f14}
+.gnail.a{top:6px;left:6px}.gnail.b{top:6px;right:6px}.gnail.c{bottom:6px;left:6px}.gnail.d{bottom:6px;right:6px}
+.gpaper{flex:1;min-width:0;overflow-y:auto;background:var(--paper);border:3px solid var(--wood-d);border-radius:12px;padding:20px 24px 22px;font-size:16px;line-height:1.55}
+.ghead{display:flex;align-items:flex-start;gap:12px;padding-bottom:12px;margin-bottom:14px;border-bottom:3px dashed var(--line)}
+.ghead h2{flex:1;margin:0;font-family:"Jua",sans-serif;font-weight:normal;font-size:28px;line-height:1.25}
+.glang{flex:none;display:flex;background:var(--paper2);border:3px solid var(--wood);border-radius:999px;box-shadow:0 3px 0 var(--wood-d);padding:2px}
+.glang button{border:none;background:transparent;border-radius:999px;padding:3px 10px;cursor:pointer;font-size:15px;color:var(--muted)}
+.glang button[aria-pressed="true"]{background:#ffe27a;color:var(--ink)}
+.glang button[data-lang="ko"]{font-family:"Jua",sans-serif}
+.glang .sep{align-self:center;color:var(--line)}
+.gctx{margin:0 0 16px;background:var(--paper2);border:2px solid var(--line);border-radius:12px;padding:10px 14px}
+.gpaper h3{margin:0 0 10px;font-size:19px;font-family:"Jua",sans-serif;font-weight:normal}
+.gsteps{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:7px}
+.gsteps li{display:flex;align-items:flex-start;gap:10px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 12px}
+.gnum{flex:none;width:28px;height:28px;border-radius:50%;background:#c9ef9f;border:3px solid var(--wood);box-shadow:0 2px 0 var(--wood-d);font-family:"Jua",sans-serif;font-size:15px;display:flex;align-items:center;justify-content:center;margin-top:-1px}
+.gic{flex:none;font-size:19px;line-height:1.35}
+.gnote{margin:0 0 18px;background:#fff1b8;border:2px solid #e8c35a;border-radius:12px;padding:9px 14px}
+.gstart{display:block;margin:0 auto;font-size:18px;padding:8px 28px}
+/* Jua has no Vietnamese glyphs: use Gowun Dodum for Vietnamese text */
+.gpaper:focus{outline:none}
+.gpaper[lang="vi"] h2,.gpaper[lang="vi"] h3,.gpaper[lang="vi"] .gstart,.guide-open:lang(vi){font-family:"Gowun Dodum",sans-serif;font-weight:700}
 
 @media (max-width:640px){
   .logo{font-size:20px}
@@ -134,7 +158,7 @@ a.mat{color:#2a72b5}
   <div class="hud-spacer"></div>
   <div class="pill" title="수확 횟수">🧺 수확 <b id="tHarvest">0</b></div>
   <div class="pill" title="사육 완료 횟수">🦆 사육 완료 <b id="tDuck">0</b></div>
-  <button class="iconbtn" id="helpBtn" title="플레이 방법">?</button>
+  <button class="pill guide-open" id="helpBtn" lang="ko">❓ 안내</button>
 </div>
 
 <div id="farmWrap">
@@ -206,19 +230,22 @@ a.mat{color:#2a72b5}
 <aside id="panel" aria-live="polite"></aside>
 <div id="toasts"></div>
 
-<div id="help">
-  <div class="helpbox">
-    <h2>🌱 과제농장 플레이 방법</h2>
-    <div class="loop"><span>실제 과제 완료</span>→<span>자원 획득</span>→<span>농장 돌보기</span>→<span>동식물 성장</span>→<span>수확 / 사육 완료</span></div>
-    <ol>
-      <li>농장의 <b>텃밭·과수원·오리 사육장</b>을 클릭해 과목을 연결하세요. 한 구역에 한 과목이 연결됩니다.</li>
-      <li>구역 창에서 과목의 <b>과제·마감일, 오늘 할 일, 요구사항 메모, 자료 이름·링크</b>를 등록하고 확인하세요.</li>
-      <li>오늘 할 일을 완료하면 💧 물 1개, 과제를 완료하면 💧 물 2개 · 🍂 퇴비 1개 · 🌽 사료 1개를 얻어요.</li>
-      <li>아래 도구를 고른 뒤 구역을 클릭해 돌보세요. 텃밭·과수원은 물과 퇴비, 오리는 물과 사료로 자랍니다.</li>
-      <li>다 자라면 🧺 수확 도구로 수확하거나 사육을 완료하세요. 새 작물·새 알로 다시 시작됩니다.</li>
-    </ol>
-    <p class="hint">기록은 이 브라우저에 저장됩니다.</p>
-    <button class="btn primary" id="helpClose">농장 시작하기</button>
+<div id="help" role="dialog" aria-modal="true" aria-labelledby="gTitle">
+  <div class="gboard">
+    <span class="gnail a"></span><span class="gnail b"></span><span class="gnail c"></span><span class="gnail d"></span>
+    <div class="gpaper" id="gPaper" lang="ko" tabindex="-1">
+      <div class="ghead">
+        <h2 id="gTitle"></h2>
+        <div class="glang" role="group" aria-label="Language">
+          <button type="button" data-lang="ko" lang="ko">한국어</button><span class="sep">|</span><button type="button" data-lang="vi" lang="vi">Tiếng Việt</button>
+        </div>
+      </div>
+      <p class="gctx" id="gCtx"></p>
+      <h3 id="gSub"></h3>
+      <ol class="gsteps" id="gSteps"></ol>
+      <p class="gnote" id="gNote"></p>
+      <button type="button" class="btn primary gstart" id="helpClose"></button>
+    </div>
   </div>
 </div>
 
@@ -523,14 +550,66 @@ panel.addEventListener('submit',e=>{
   const first=$('#panel .pb input[type=text]');if(first&&kind!=='rename')first.focus();
 });
 panel.addEventListener('input',e=>{if(e.target.matches('[data-memo]')){S.zones[openId].subject.memo=e.target.value;save()}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#help').classList.contains('open'))closeHelp();else closePanel()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#help').classList.contains('open'))closePanel()});
 
-/* ---------- help ---------- */
-function closeHelp(){$('#help').classList.remove('open');S.seenHelp=true;save()}
-$('#helpBtn').onclick=()=>$('#help').classList.add('open');
+/* ---------- guide (shown on every load; closes only via the start button) ---------- */
+const GUIDE={
+  ko:{title:'🌱 과제농장 체험 안내',
+    ctx:['이번 주에 "디자인" 수업의 중간발표 과제가 있습니다.','과제농장에서 과제를 등록하고 완료해서, 나의 첫 작물을 수확해 보세요!'],
+    sub:'📋 미션 순서',
+    steps:[['🏡','빈 텃밭을 클릭해 과목 "디자인"을 연결하세요.'],
+      ['📝','"디자인" 과목에 과제 "중간발표 준비"를 등록하고 마감일을 선택하세요.'],
+      ['✅','등록한 과제를 완료하면 💧 물, 🍂 퇴비, 🌽 사료를 얻어요.'],
+      ['💧','아래 도구에서 물과 퇴비를 골라 "디자인" 텃밭을 돌봐 주세요.'],
+      ['🧺','작물이 다 자라면 수확 도구로 수확하세요!']],
+    note:'⏱ 약 4분 동안 체험합니다. 수확까지 마치면 설문으로 돌아가 주세요.',
+    start:'시작하기', reopen:'❓ 안내'},
+  vi:{title:'🌱 Hướng dẫn trải nghiệm Nông trại bài tập',
+    ctx:['Tuần này bạn có bài thuyết trình giữa kỳ của môn "Thiết kế".','Hãy đăng ký và hoàn thành bài tập trong Nông trại bài tập để thu hoạch vụ mùa đầu tiên của bạn!'],
+    sub:'📋 Các bước nhiệm vụ',
+    steps:[['🏡','Bấm vào một ô vườn rau trống và kết nối môn học "Thiết kế".'],
+      ['📝','Thêm bài tập "Chuẩn bị thuyết trình giữa kỳ" cho môn "Thiết kế" và chọn hạn nộp.'],
+      ['✅','Đánh dấu hoàn thành bài tập để nhận 💧 nước, 🍂 phân bón, 🌽 thức ăn.'],
+      ['💧','Chọn công cụ nước và phân bón ở thanh dưới, rồi bấm vào vườn "Thiết kế" để chăm sóc.'],
+      ['🧺','Khi cây đã lớn, dùng công cụ thu hoạch để thu hoạch!']],
+    note:'⏱ Thời gian trải nghiệm khoảng 4 phút. Thu hoạch xong, hãy quay lại form khảo sát.',
+    start:'Bắt đầu', reopen:'❓ Hướng dẫn'},
+};
+let guideLang='ko';
+function renderGuide(){
+  const L=GUIDE[guideLang];
+  $('#gPaper').lang=guideLang;
+  $('#gTitle').textContent=L.title;
+  const ctx=$('#gCtx');ctx.replaceChildren(L.ctx[0],document.createElement('br'),L.ctx[1]);
+  $('#gSub').textContent=L.sub;
+  $('#gSteps').replaceChildren(...L.steps.map(([ic,txt],i)=>{
+    const li=document.createElement('li');
+    const n=document.createElement('span');n.className='gnum';n.textContent=i+1;
+    const e=document.createElement('span');e.className='gic';e.textContent=ic;
+    const t=document.createElement('span');t.textContent=txt;
+    li.append(n,e,t);return li;
+  }));
+  $('#gNote').textContent=L.note;
+  $('#helpClose').textContent=L.start;
+  const hb=$('#helpBtn');hb.textContent=L.reopen;hb.lang=guideLang;hb.title=L.reopen.replace('❓ ','');
+  document.querySelectorAll('.glang [data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===guideLang)));
+}
+const GAME_PARTS=['#hud','#farmWrap','#tools','#panel','#toasts'];
+function openHelp(){
+  renderGuide();
+  GAME_PARTS.forEach(s=>$(s).inert=true);
+  $('#help').classList.add('open');
+  $('#gPaper').scrollTop=0;
+  $('#gPaper').focus({preventScroll:true});
+}
+function closeHelp(){
+  $('#help').classList.remove('open');
+  GAME_PARTS.forEach(s=>$(s).inert=false);
+}
+$('#helpBtn').onclick=openHelp;
 $('#helpClose').onclick=closeHelp;
-$('#help').addEventListener('click',e=>{if(e.target.id==='help')closeHelp()});
-if(!S.seenHelp)$('#help').classList.add('open');
+document.querySelectorAll('.glang [data-lang]').forEach(b=>b.addEventListener('click',()=>{guideLang=b.dataset.lang;renderGuide()}));
+openHelp();
 
 render();
 })();
