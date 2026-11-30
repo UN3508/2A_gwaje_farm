@@ -5,27 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>과제농장</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Baloo+2:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#3b2a1a; --paper:#fff8ea; --paper2:#f6ead0; --wood:#a8703f; --wood-d:#7a4b25;
   --leaf:#5fa443; --leaf-d:#3f7a2c; --sky:#bfe6f5; --water:#3aa0e0; --red:#d9503f;
   --line:#e2cfa6; --muted:#8b7458;
+  --disp:"Jua","Gowun Dodum",sans-serif;
 }
+/* Jua has no Vietnamese glyphs: Vietnamese mode uses Baloo 2 as the display font */
+html[lang="vi"]{--disp:"Baloo 2","Gowun Dodum",sans-serif}
+html[lang="vi"] [font-family^="Jua"]{font-family:var(--disp);font-weight:600}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{background:linear-gradient(#8fd3f0 0 50%,#7cbf4f 50%);color:var(--ink);font-family:"Gowun Dodum",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow:hidden}
 button,input,textarea{font:inherit;color:inherit}
-.jua{font-family:"Jua","Gowun Dodum",sans-serif}
+.jua{font-family:var(--disp)}
 
 /* HUD */
 #hud{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 16px;pointer-events:none}
 #hud>*{pointer-events:auto}
-.logo{font-family:"Jua",sans-serif;font-size:26px;color:#fff;text-shadow:0 2px 0 var(--wood-d),0 0 6px rgba(0,0,0,.25);margin-right:6px;letter-spacing:1px}
-.pill{background:var(--paper);border:3px solid var(--wood);border-radius:999px;padding:4px 12px;font-family:"Jua",sans-serif;font-size:16px;box-shadow:0 3px 0 var(--wood-d);display:flex;gap:6px;align-items:center;white-space:nowrap}
+.logo{font-family:var(--disp);font-size:26px;color:#fff;text-shadow:0 2px 0 var(--wood-d),0 0 6px rgba(0,0,0,.25);margin-right:6px;letter-spacing:1px}
+.pill{background:var(--paper);border:3px solid var(--wood);border-radius:999px;padding:4px 12px;font-family:var(--disp);font-size:16px;box-shadow:0 3px 0 var(--wood-d);display:flex;gap:6px;align-items:center;white-space:nowrap}
 .pill b{font-weight:normal;min-width:1ch}
 .hud-spacer{flex:1}
-.iconbtn{background:var(--paper);border:3px solid var(--wood);border-radius:50%;width:38px;height:38px;font-family:"Jua",sans-serif;font-size:18px;box-shadow:0 3px 0 var(--wood-d);cursor:pointer}
+.iconbtn{background:var(--paper);border:3px solid var(--wood);border-radius:50%;width:38px;height:38px;font-family:var(--disp);font-size:18px;box-shadow:0 3px 0 var(--wood-d);cursor:pointer}
 
 /* Farm */
 #farmWrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
@@ -50,7 +54,7 @@ body.tool-water .zone,body.tool-compost .zone,body.tool-feed .zone,body.tool-har
 @keyframes drift{from{transform:translateX(-300px)}to{transform:translateX(1500px)}}
 .drop{animation:dropfall .9s ease-in forwards}
 @keyframes dropfall{from{transform:translateY(-40px);opacity:1}to{transform:translateY(40px);opacity:0}}
-.floaty{animation:floatup 1.4s ease-out forwards;font-family:"Jua",sans-serif}
+.floaty{animation:floatup 1.4s ease-out forwards;font-family:var(--disp)}
 @keyframes floatup{from{transform:translateY(0);opacity:1}to{transform:translateY(-50px);opacity:0}}
 #farmer{transition:transform 1s ease-in-out}
 #farmer.walking .legs{animation:step .25s linear infinite}
@@ -58,7 +62,7 @@ body.tool-water .zone,body.tool-compost .zone,body.tool-feed .zone,body.tool-har
 
 /* Toolbar */
 #tools{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;display:flex;gap:6px;background:rgba(122,75,37,.92);padding:7px;border-radius:18px;box-shadow:0 4px 0 #4f2f14}
-.tool{background:var(--paper);border:3px solid transparent;border-radius:12px;padding:5px 9px;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-width:58px;font-family:"Jua",sans-serif;font-size:13px;line-height:1.1}
+.tool{background:var(--paper);border:3px solid transparent;border-radius:12px;padding:5px 9px;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-width:58px;font-family:var(--disp);font-size:13px;line-height:1.1}
 .tool .ic{font-size:22px}
 .tool.on{border-color:#ffd34d;background:#fff1b8;transform:translateY(-3px)}
 .tool .cnt{font-size:11px;color:var(--muted)}
@@ -68,20 +72,20 @@ body.tool-water .zone,body.tool-compost .zone,body.tool-feed .zone,body.tool-har
 #panel.open{transform:none}
 .ph{padding:14px 16px 10px;background:var(--paper2);border-bottom:3px dashed var(--line);position:relative}
 .ph .type{font-size:13px;color:var(--muted)}
-.ph h2{margin:2px 0 6px;font-family:"Jua",sans-serif;font-weight:normal;font-size:24px;padding-right:34px;word-break:break-all}
-.close{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:3px solid var(--wood);background:var(--paper);cursor:pointer;font-family:"Jua",sans-serif}
+.ph h2{margin:2px 0 6px;font-family:var(--disp);font-weight:normal;font-size:24px;padding-right:34px;word-break:break-all}
+.close{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:3px solid var(--wood);background:var(--paper);cursor:pointer;font-family:var(--disp)}
 .stage{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
 .bar{height:12px;background:#e8dcc0;border-radius:99px;overflow:hidden;border:2px solid var(--line)}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#8bd16a,#5fa443);transition:width .3s}
 .care{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
-.btn{border:3px solid var(--wood);background:#fff;border-radius:12px;padding:6px 10px;cursor:pointer;font-family:"Jua",sans-serif;font-size:15px;box-shadow:0 3px 0 var(--wood-d)}
+.btn{border:3px solid var(--wood);background:#fff;border-radius:12px;padding:6px 10px;cursor:pointer;font-family:var(--disp);font-size:15px;box-shadow:0 3px 0 var(--wood-d)}
 .btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--wood-d)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn.primary{background:#ffe27a}
 .btn.green{background:#c9ef9f}
 .btn.small{padding:3px 8px;font-size:13px;box-shadow:0 2px 0 var(--wood-d)}
 .tabs{display:flex;gap:2px;padding:8px 10px 0;background:var(--paper2);overflow-x:auto}
-.tab{border:none;background:transparent;padding:8px 10px;border-radius:12px 12px 0 0;cursor:pointer;font-family:"Jua",sans-serif;font-size:15px;color:var(--muted);white-space:nowrap}
+.tab{border:none;background:transparent;padding:8px 10px;border-radius:12px 12px 0 0;cursor:pointer;font-family:var(--disp);font-size:15px;color:var(--muted);white-space:nowrap}
 .tab.on{background:var(--paper);color:var(--ink)}
 .pb{flex:1;overflow-y:auto;padding:14px 16px 18px}
 .form{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
@@ -94,17 +98,17 @@ ul.list .t{flex:1;min-width:0;word-break:break-all}
 ul.list .sub{font-size:12px;color:var(--muted);display:block}
 ul.list input[type=checkbox]{width:20px;height:20px;accent-color:var(--leaf);flex:none}
 .del{border:none;background:none;cursor:pointer;color:var(--muted);font-size:16px;flex:none}
-.dday{font-family:"Jua",sans-serif;font-size:13px;padding:2px 7px;border-radius:99px;background:#e9f4dc;color:var(--leaf-d);flex:none}
+.dday{font-family:var(--disp);font-size:13px;padding:2px 7px;border-radius:99px;background:#e9f4dc;color:var(--leaf-d);flex:none}
 .dday.soon{background:#ffe6b3;color:#9a5b00}
 .dday.over{background:#fbd5cf;color:#a02a1a}
 .empty{color:var(--muted);font-size:14px;text-align:center;padding:16px 0}
 .hint{font-size:13px;color:var(--muted);margin:0 0 10px}
-h3{font-family:"Jua",sans-serif;font-weight:normal;font-size:17px;margin:14px 0 8px}
+h3{font-family:var(--disp);font-weight:normal;font-size:17px;margin:14px 0 8px}
 a.mat{color:#2a72b5}
 
 /* Toast & help */
 #toasts{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:20;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none}
-.toast{background:rgba(59,42,26,.92);color:#fff;padding:8px 14px;border-radius:12px;font-family:"Jua",sans-serif;font-size:15px;animation:tin .25s ease}
+.toast{background:rgba(59,42,26,.92);color:#fff;padding:8px 14px;border-radius:12px;font-family:var(--disp);font-size:15px;animation:tin .25s ease}
 @keyframes tin{from{opacity:0;transform:translateY(10px)}}
 /* Guide (wooden farm sign) */
 .guide-open{cursor:pointer;font-size:16px}
@@ -120,23 +124,22 @@ a.mat{color:#2a72b5}
 .gnail.a{top:6px;left:6px}.gnail.b{top:6px;right:6px}.gnail.c{bottom:6px;left:6px}.gnail.d{bottom:6px;right:6px}
 .gpaper{flex:1;min-width:0;overflow-y:auto;background:var(--paper);border:3px solid var(--wood-d);border-radius:12px;padding:20px 24px 22px;font-size:16px;line-height:1.55}
 .ghead{display:flex;align-items:flex-start;gap:12px;padding-bottom:12px;margin-bottom:14px;border-bottom:3px dashed var(--line)}
-.ghead h2{flex:1;margin:0;font-family:"Jua",sans-serif;font-weight:normal;font-size:28px;line-height:1.25}
+.ghead h2{flex:1;margin:0;font-family:var(--disp);font-weight:normal;font-size:28px;line-height:1.25}
 .glang{flex:none;display:flex;background:var(--paper2);border:3px solid var(--wood);border-radius:999px;box-shadow:0 3px 0 var(--wood-d);padding:2px}
 .glang button{border:none;background:transparent;border-radius:999px;padding:3px 10px;cursor:pointer;font-size:15px;color:var(--muted)}
 .glang button[aria-pressed="true"]{background:#ffe27a;color:var(--ink)}
 .glang button[data-lang="ko"]{font-family:"Jua",sans-serif}
+.glang button[data-lang="vi"]{font-family:"Baloo 2","Gowun Dodum",sans-serif;font-weight:600}
 .glang .sep{align-self:center;color:var(--line)}
 .gctx{margin:0 0 16px;background:var(--paper2);border:2px solid var(--line);border-radius:12px;padding:10px 14px}
-.gpaper h3{margin:0 0 10px;font-size:19px;font-family:"Jua",sans-serif;font-weight:normal}
+.gpaper h3{margin:0 0 10px;font-size:19px;font-family:var(--disp);font-weight:normal}
 .gsteps{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:7px}
 .gsteps li{display:flex;align-items:flex-start;gap:10px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 12px}
-.gnum{flex:none;width:28px;height:28px;border-radius:50%;background:#c9ef9f;border:3px solid var(--wood);box-shadow:0 2px 0 var(--wood-d);font-family:"Jua",sans-serif;font-size:15px;display:flex;align-items:center;justify-content:center;margin-top:-1px}
+.gnum{flex:none;width:28px;height:28px;border-radius:50%;background:#c9ef9f;border:3px solid var(--wood);box-shadow:0 2px 0 var(--wood-d);font-family:var(--disp);font-size:15px;display:flex;align-items:center;justify-content:center;margin-top:-1px}
 .gic{flex:none;font-size:19px;line-height:1.35}
 .gnote{margin:0 0 18px;background:#fff1b8;border:2px solid #e8c35a;border-radius:12px;padding:9px 14px}
 .gstart{display:block;margin:0 auto;font-size:18px;padding:8px 28px}
-/* Jua has no Vietnamese glyphs: use Gowun Dodum for Vietnamese text */
 .gpaper:focus{outline:none}
-.gpaper[lang="vi"] h2,.gpaper[lang="vi"] h3,.gpaper[lang="vi"] .gstart,.guide-open:lang(vi){font-family:"Gowun Dodum",sans-serif;font-weight:700}
 
 @media (max-width:640px){
   .logo{font-size:20px}
@@ -151,14 +154,15 @@ a.mat{color:#2a72b5}
 <body class="tool-hand">
 
 <div id="hud">
-  <div class="logo">🌱 과제농장</div>
-  <div class="pill" title="물 — 할 일·과제를 완료하면 얻어요">💧 <b id="rWater">0</b></div>
-  <div class="pill" title="퇴비 — 과제를 완료하면 얻어요 (텃밭·과수원용)">🍂 <b id="rCompost">0</b></div>
-  <div class="pill" title="사료 — 과제를 완료하면 얻어요 (오리 사육장용)">🌽 <b id="rFeed">0</b></div>
+  <div class="logo" data-i18n="logo">🌱 과제농장</div>
+  <div class="pill" data-i18n-title="tipWater" title="물 — 할 일·과제를 완료하면 얻어요">💧 <b id="rWater">0</b></div>
+  <div class="pill" data-i18n-title="tipCompost" title="퇴비 — 과제를 완료하면 얻어요 (텃밭·과수원용)">🍂 <b id="rCompost">0</b></div>
+  <div class="pill" data-i18n-title="tipFeed" title="사료 — 과제를 완료하면 얻어요 (오리 사육장용)">🌽 <b id="rFeed">0</b></div>
   <div class="hud-spacer"></div>
-  <div class="pill" title="수확 횟수">🧺 수확 <b id="tHarvest">0</b></div>
-  <div class="pill" title="사육 완료 횟수">🦆 사육 완료 <b id="tDuck">0</b></div>
-  <button class="pill guide-open" id="helpBtn" lang="ko">❓ 안내</button>
+  <div class="pill" data-i18n-title="tipHarvest" title="수확 횟수">🧺 <span data-i18n="statHarvest">수확</span> <b id="tHarvest">0</b></div>
+  <div class="pill" data-i18n-title="tipDuck" title="사육 완료 횟수">🦆 <span data-i18n="statDuck">사육 완료</span> <b id="tDuck">0</b></div>
+  <div class="glang" role="group" aria-label="Language"><button type="button" data-lang="ko" lang="ko">한국어</button><span class="sep">|</span><button type="button" data-lang="vi" lang="vi">Tiếng Việt</button></div>
+  <button class="pill guide-open" id="helpBtn">❓ 안내</button>
 </div>
 
 <div id="farmWrap">
@@ -188,8 +192,8 @@ a.mat{color:#2a72b5}
     <rect x="60" y="85" width="30" height="45" fill="#a8703f" stroke="#7a4b25" stroke-width="3"/>
     <rect x="22" y="70" width="26" height="22" fill="#bfe6f5" stroke="#7a4b25" stroke-width="3"/>
     <rect x="102" y="70" width="26" height="22" fill="#bfe6f5" stroke="#7a4b25" stroke-width="3"/>
-    <rect x="38" y="20" width="74" height="22" rx="4" fill="#fff8ea" stroke="#7a4b25" stroke-width="2"/>
-    <text x="75" y="36" text-anchor="middle" font-family="Jua, sans-serif" font-size="14" fill="#3b2a1a">과제농장</text>
+    <rect id="houseSignBg" x="38" y="20" width="74" height="22" rx="4" fill="#fff8ea" stroke="#7a4b25" stroke-width="2"/>
+    <text id="houseSign" x="75" y="36" text-anchor="middle" font-family="Jua, sans-serif" font-size="14" fill="#3b2a1a">과제농장</text>
   </g>
   <!-- decoration trees -->
   <g><rect x="20" y="170" width="12" height="40" fill="#7a4b25"/><circle cx="26" cy="160" r="30" fill="#4f9a3a"/></g>
@@ -220,11 +224,11 @@ a.mat{color:#2a72b5}
 </div>
 
 <div id="tools">
-  <button class="tool on" data-tool="hand"><span class="ic">👆</span>관리</button>
-  <button class="tool" data-tool="water"><span class="ic">💧</span>물주기<span class="cnt" id="cWater">0</span></button>
-  <button class="tool" data-tool="compost"><span class="ic">🍂</span>퇴비<span class="cnt" id="cCompost">0</span></button>
-  <button class="tool" data-tool="feed"><span class="ic">🌽</span>사료<span class="cnt" id="cFeed">0</span></button>
-  <button class="tool" data-tool="harvest"><span class="ic">🧺</span>수확</button>
+  <button class="tool on" data-tool="hand"><span class="ic">👆</span><span data-i18n="toolHand">관리</span></button>
+  <button class="tool" data-tool="water"><span class="ic">💧</span><span data-i18n="toolWater">물주기</span><span class="cnt" id="cWater">0</span></button>
+  <button class="tool" data-tool="compost"><span class="ic">🍂</span><span data-i18n="toolCompost">퇴비</span><span class="cnt" id="cCompost">0</span></button>
+  <button class="tool" data-tool="feed"><span class="ic">🌽</span><span data-i18n="toolFeed">사료</span><span class="cnt" id="cFeed">0</span></button>
+  <button class="tool" data-tool="harvest"><span class="ic">🧺</span><span data-i18n="toolHarvest">수확</span></button>
 </div>
 
 <aside id="panel" aria-live="polite"></aside>
@@ -269,6 +273,83 @@ const TYPE={
 const RES={water:{ic:'💧',n:'물'},compost:{ic:'🍂',n:'퇴비'},feed:{ic:'🌽',n:'사료'}};
 const GAIN={water:1,compost:2,feed:2};
 
+/* ---------- i18n (UI text only; game logic unchanged) ---------- */
+const TYPE_TXT={
+  ko:{garden:{label:'텃밭',stages:['씨앗','새싹','본잎','꽃','수확 가능'],done:'수확',crop:'토마토',grow:'토마토 키우는 중'},
+      orchard:{label:'과수원',stages:['묘목','어린 나무','자란 나무','꽃 핀 나무','열매 가득'],done:'수확',crop:'사과',grow:'사과 키우는 중'},
+      duck:{label:'오리 사육장',stages:['알','갓 부화한 새끼','아기 오리','청년 오리','다 자란 오리'],done:'사육 완료',crop:'오리',grow:'오리 키우는 중'}},
+  vi:{garden:{label:'Vườn rau',stages:['Hạt giống','Mầm non','Lá thật','Ra hoa','Sẵn sàng thu hoạch'],done:'Thu hoạch',crop:'cà chua',grow:'đang trồng cà chua'},
+      orchard:{label:'Vườn quả',stages:['Cây giống','Cây non','Cây lớn','Cây ra hoa','Trĩu quả'],done:'Thu hoạch',crop:'táo',grow:'đang trồng táo'},
+      duck:{label:'Chuồng vịt',stages:['Trứng','Vịt mới nở','Vịt con','Vịt choai','Vịt trưởng thành'],done:'Xuất chuồng',crop:'vịt',grow:'đang nuôi vịt'}},
+};
+const RES_TXT={ko:{water:'물',compost:'퇴비',feed:'사료'},vi:{water:'nước',compost:'phân bón',feed:'thức ăn'}};
+const STR={
+  ko:{title:'과제농장',logo:'🌱 과제농장',houseSign:'과제농장',
+    tipWater:'물 — 할 일·과제를 완료하면 얻어요',tipCompost:'퇴비 — 과제를 완료하면 얻어요 (텃밭·과수원용)',tipFeed:'사료 — 과제를 완료하면 얻어요 (오리 사육장용)',
+    tipHarvest:'수확 횟수',tipDuck:'사육 완료 횟수',statHarvest:'수확',statDuck:'사육 완료',
+    toolHand:'관리',toolWater:'물주기',toolCompost:'퇴비',toolFeed:'사료',toolHarvest:'수확',
+    signEmpty:l=>'빈 '+l,signClick:'클릭해서 과목 연결',signAssign:'과제 ',signTodo:'할 일 ',
+    fieldGarden:'갈아둔 빈 밭',fieldOrchard:'빈 과수원 터',fieldDuck:'빈 사육장',
+    needSubjectZone:l=>'먼저 이 '+l+'에 과목을 연결하세요',wrongRes:(l,ic,n)=>l+'에는 '+ic+' '+n+'를 사용해요',
+    grownDone:d=>'다 자랐어요! 🧺 '+d+'를 해 주세요',noRes:(ic,n)=>ic+' '+n+'이(가) 없어요. 과제나 할 일을 완료해 얻으세요',
+    growFloat:g=>'+'+g+' 성장',stageUp:(l,name,st)=>l+' 「'+name+'」 → '+st+'(으)로 자랐어요!',
+    needSubject:'먼저 과목을 연결하세요',stillGrowing:st=>'아직 자라는 중이에요 ('+st+')',
+    floatDuck:'🦆 사육 완료!',floatHarvest:ic=>ic+' 수확!',toastDuck:'오리 사육 완료! 새 알을 들였어요',toastHarvest:c=>c+'를 수확했어요! 새로 심었어요',
+    rewardTodo:'할 일 완료! 💧 물 +1',rewardAssign:'과제 완료! 💧+2 🍂+1 🌽+1',
+    toolItems:{water:'물뿌리개',compost:'퇴비',feed:'사료',harvest:'수확 바구니'},toolPick:i=>i+'를 들었어요. 구역을 클릭하세요',
+    close:'닫기',emptyH2:l=>'빈 '+l,
+    emptyHint:(l,isDuck)=>`이 ${l}에 연결할 과목을 등록하세요. 과목의 과제와 할 일을 완료하면 이곳의 ${isDuck?'오리':'작물'}을 키울 자원을 얻어요.`,
+    phSubject:'과목 이름',btnLink:'과목 연결',stageLbl:'단계',growthLbl:'성장',
+    waterBtn:isDuck=>isDuck?'물 갈아주기':'물 주기',feedBtn:isFeed=>isFeed?'사료 주기':'퇴비 주기',
+    tabs:{assign:'과제',todo:'오늘 할 일',memo:'요구사항 메모',mat:'자료',set:'과목 설정'},
+    assignHint:'과제를 완료하면 💧 물 2 · 🍂 퇴비 1 · 🌽 사료 1을 얻어요.',phAssign:'과제 이름',ariaDue:'마감일',btnRegister:'등록',
+    ariaDone:'완료',due:d=>'마감 '+d,noDue:'마감일 없음',ariaDel:'삭제',emptyAssign:'등록된 과제가 없어요',
+    todoAdded:d=>d+'에 등록',todoHint:t=>`오늘(${t}) 할 일을 완료하면 💧 물 1을 얻어요.`,phTodo:'오늘 할 일',btnAdd:'추가',emptyTodo:'오늘 할 일이 없어요',prevTodo:'이전에 등록한 미완료 할 일',
+    memoHint:'과제 요구사항을 적어 두세요. 입력하면 자동 저장돼요.',phMemo:'예: 분량, 형식, 제출 방법 등',
+    phMatName:'자료 이름',phMatUrl:'링크 (https://…)',emptyMat:'등록된 자료가 없어요',
+    renameH:'과목 이름 바꾸기',btnSave:'저장',recordH:'이 구역의 기록',recordTxt:(d,n)=>d+' '+n+'회',
+    unlinkH:'과목 연결 해제',unlinkHint:l=>`이 과목의 과제·할 일·메모·자료와 성장 상태가 지워지고 빈 ${l}로 돌아가요.`,btnUnlink:'연결 해제',
+    confirmDelA:'이 과제를 삭제할까요?',confirmUnlink:n=>'「'+n+'」 과목 연결을 해제할까요? 이 구역의 기록이 모두 지워져요.',
+    linked:(n,l)=>'「'+n+'」 과목을 '+l+'에 연결했어요',renamed:'과목 이름을 바꿨어요'},
+  vi:{title:'Nông trại bài tập',logo:'🌱 Nông trại bài tập',houseSign:'Nông trại bài tập',
+    tipWater:'Nước — nhận khi hoàn thành việc cần làm hoặc bài tập',tipCompost:'Phân bón — nhận khi hoàn thành bài tập (dùng cho vườn rau, vườn quả)',tipFeed:'Thức ăn — nhận khi hoàn thành bài tập (dùng cho chuồng vịt)',
+    tipHarvest:'Số lần thu hoạch',tipDuck:'Số lần xuất chuồng',statHarvest:'Thu hoạch',statDuck:'Xuất chuồng',
+    toolHand:'Quản lý',toolWater:'Tưới nước',toolCompost:'Bón phân',toolFeed:'Cho ăn',toolHarvest:'Thu hoạch',
+    signEmpty:l=>l+' trống',signClick:'Bấm để kết nối môn học',signAssign:'Bài tập ',signTodo:'Việc ',
+    fieldGarden:'Luống đất trống',fieldOrchard:'Khu vườn quả trống',fieldDuck:'Chuồng trống',
+    needSubjectZone:l=>'Hãy kết nối môn học cho '+l.toLowerCase()+' này trước',wrongRes:(l,ic,n)=>l+' dùng '+ic+' '+n,
+    grownDone:d=>'Đã lớn rồi! Hãy 🧺 '+d.toLowerCase(),noRes:(ic,n)=>'Hết '+ic+' '+n+'. Hãy hoàn thành bài tập hoặc việc cần làm để nhận thêm',
+    growFloat:g=>'+'+g+' tăng trưởng',stageUp:(l,name,st)=>l+' “'+name+'” đã lớn: '+st+'!',
+    needSubject:'Hãy kết nối môn học trước',stillGrowing:st=>'Vẫn đang lớn ('+st+')',
+    floatDuck:'🦆 Xuất chuồng!',floatHarvest:ic=>ic+' Thu hoạch!',toastDuck:'Vịt đã xuất chuồng! Đã đặt trứng mới',toastHarvest:c=>'Đã thu hoạch '+c+'! Đã trồng cây mới',
+    rewardTodo:'Hoàn thành việc cần làm! 💧 nước +1',rewardAssign:'Hoàn thành bài tập! 💧+2 🍂+1 🌽+1',
+    toolItems:{water:'bình tưới',compost:'phân bón',feed:'thức ăn',harvest:'giỏ thu hoạch'},toolPick:i=>'Đã cầm '+i+'. Hãy bấm vào một khu vực',
+    close:'Đóng',emptyH2:l=>l+' trống',
+    emptyHint:(l,isDuck)=>`Hãy đăng ký môn học để kết nối với ${l.toLowerCase()} này. Hoàn thành bài tập và việc cần làm của môn sẽ giúp bạn nhận tài nguyên để ${isDuck?'nuôi vịt':'trồng cây'} ở đây.`,
+    phSubject:'Tên môn học',btnLink:'Kết nối môn học',stageLbl:'Giai đoạn',growthLbl:'Tăng trưởng',
+    waterBtn:isDuck=>isDuck?'Thay nước':'Tưới nước',feedBtn:isFeed=>isFeed?'Cho ăn':'Bón phân',
+    tabs:{assign:'Bài tập',todo:'Việc hôm nay',memo:'Yêu cầu',mat:'Tài liệu',set:'Cài đặt'},
+    assignHint:'Hoàn thành bài tập để nhận 💧 nước 2 · 🍂 phân bón 1 · 🌽 thức ăn 1.',phAssign:'Tên bài tập',ariaDue:'Hạn nộp',btnRegister:'Thêm',
+    ariaDone:'Hoàn thành',due:d=>'Hạn nộp '+d,noDue:'Không có hạn nộp',ariaDel:'Xóa',emptyAssign:'Chưa có bài tập nào',
+    todoAdded:d=>'Thêm ngày '+d,todoHint:t=>`Hoàn thành việc hôm nay (${t}) để nhận 💧 nước 1.`,phTodo:'Việc cần làm hôm nay',btnAdd:'Thêm',emptyTodo:'Hôm nay chưa có việc nào',prevTodo:'Việc chưa xong từ trước',
+    memoHint:'Ghi lại yêu cầu của bài tập. Nội dung được tự động lưu khi bạn nhập.',phMemo:'Ví dụ: độ dài, định dạng, cách nộp…',
+    phMatName:'Tên tài liệu',phMatUrl:'Liên kết (https://…)',emptyMat:'Chưa có tài liệu nào',
+    renameH:'Đổi tên môn học',btnSave:'Lưu',recordH:'Thành tích của khu này',recordTxt:(d,n)=>d+': '+n+' lần',
+    unlinkH:'Hủy kết nối môn học',unlinkHint:l=>`Bài tập, việc cần làm, ghi chú, tài liệu và tiến độ tăng trưởng của môn này sẽ bị xóa, ${l.toLowerCase()} sẽ trở về trạng thái trống.`,btnUnlink:'Hủy kết nối',
+    confirmDelA:'Xóa bài tập này?',confirmUnlink:n=>'Hủy kết nối môn “'+n+'”? Toàn bộ dữ liệu của khu này sẽ bị xóa.',
+    linked:(n,l)=>'Đã kết nối môn “'+n+'” với '+l.toLowerCase(),renamed:'Đã đổi tên môn học'},
+};
+const LANG_KEY='gwajefarm-lang';
+let lang=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='ko'||q==='vi')return q;
+  try{const v=localStorage.getItem(LANG_KEY);if(v==='ko'||v==='vi')return v}catch(e){}return 'ko'})();
+let L=STR[lang];
+function applyLangData(){
+  L=STR[lang];
+  Object.keys(TYPE).forEach(k=>Object.assign(TYPE[k],TYPE_TXT[lang][k]));
+  Object.keys(RES).forEach(k=>RES[k].n=RES_TXT[lang][k]);
+}
+applyLangData();
+
 function fresh(){const z={};ZONES.forEach(d=>z[d.id]={subject:null,growth:0,count:0,wet:0});
   return {res:{water:0,compost:0,feed:0},totals:{harvest:0,duck:0},zones:z,seenHelp:false};}
 let S;
@@ -291,14 +372,14 @@ const zdef=id=>ZONES.find(z=>z.id===id);
 function sign(z,st){
   const sub=st.subject, t=TYPE[z.type];
   let l1, l2='';
-  if(!sub){l1='빈 '+t.label;l2='클릭해서 과목 연결';}
+  if(!sub){l1=L.signEmpty(t.label);l2=L.signClick;}
   else{
     l1=sub.name.length>9?sub.name.slice(0,9)+'…':sub.name;
     const open=sub.assignments.filter(a=>!a.done&&a.due).map(a=>dday(a.due)).sort((a,b)=>a-b);
     const td=sub.todos.filter(x=>!x.done).length;
     const parts=[];
-    if(open.length)parts.push('과제 '+ddText(open[0]));
-    parts.push('할 일 '+td);
+    if(open.length)parts.push(L.signAssign+ddText(open[0]));
+    parts.push(L.signTodo+td);
     l2=parts.join(' · ');
   }
   const over=sub&&sub.assignments.some(a=>!a.done&&a.due&&dday(a.due)<0);
@@ -308,14 +389,14 @@ function sign(z,st){
     <text x="10" y="15" font-family="Jua,sans-serif" font-size="14" fill="#3b2a1a">${t.ic} ${esc(l1)}</text>
     <text x="10" y="29" font-size="11" fill="${over?'#a02a1a':'#8b7458'}">${esc(l2)}</text></g>`;
 }
-function readyBubble(cx,cy,txt){return `<g class="bob"><rect x="${cx-38}" y="${cy-16}" width="76" height="24" rx="12" fill="#ffe27a" stroke="#7a4b25" stroke-width="2.5"/><text x="${cx}" y="${cy+1}" text-anchor="middle" font-family="Jua,sans-serif" font-size="13" fill="#3b2a1a">${txt}!</text></g>`}
+function readyBubble(cx,cy,txt){const w=Math.max(76,Math.round((txt.length+1)*7.6+18));return `<g class="bob"><rect x="${cx-w/2}" y="${cy-16}" width="${w}" height="24" rx="12" fill="#ffe27a" stroke="#7a4b25" stroke-width="2.5"/><text x="${cx}" y="${cy+1}" text-anchor="middle" font-family="Jua,sans-serif" font-size="13" fill="#3b2a1a">${txt}!</text></g>`}
 function sparkles(pts){return pts.map((p,i)=>`<path class="sparkle" style="animation-delay:${i*.3}s" d="M${p[0]} ${p[1]-7}l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff6a8"/>`).join('')}
 
 function drawGarden(st,s){
   let o=`<rect class="hl" x="-6" y="-6" width="232" height="152" rx="16" fill="none" stroke="#fff6a8" stroke-width="5"/>
   <rect x="0" y="0" width="220" height="140" rx="12" fill="${st.wet>Date.now()?'url(#soilWet)':'url(#soilRows)'}" stroke="#5f3c22" stroke-width="4"/>
   <rect x="-4" y="136" width="228" height="10" rx="4" fill="#a8703f"/>`;
-  if(!st.subject){o+=`<text x="110" y="78" text-anchor="middle" font-family="Jua,sans-serif" font-size="15" fill="#e9d2b0" opacity=".8">갈아둔 빈 밭</text>`;return o}
+  if(!st.subject){o+=`<text x="110" y="78" text-anchor="middle" font-family="Jua,sans-serif" font-size="15" fill="#e9d2b0" opacity=".8">${L.fieldGarden}</text>`;return o}
   for(let j=0;j<2;j++)for(let i=0;i<3;i++){
     const x=40+i*70,y=52+j*58;
     o+=`<g class="${s>=1?'sway':''}" style="animation-delay:${(i+j)*.4}s">`;
@@ -328,13 +409,13 @@ function drawGarden(st,s){
     if(s===4)o+=[[-8,-18],[9,-12],[-2,-2],[6,-26]].map(d=>`<circle cx="${x+d[0]}" cy="${y+d[1]}" r="6.5" fill="#e2483a"/><path d="M${x+d[0]-2} ${y+d[1]-6}h4" stroke="#3f7a2c" stroke-width="2"/>`).join('');
     o+='</g>';
   }
-  if(s===4)o+=sparkles([[30,20],[190,30],[110,120]])+readyBubble(180,-44,'수확');
+  if(s===4)o+=sparkles([[30,20],[190,30],[110,120]])+readyBubble(180,-44,TYPE.garden.done);
   return o;
 }
 function drawOrchard(st,s){
   let o=`<rect class="hl" x="-6" y="-6" width="212" height="172" rx="20" fill="none" stroke="#fff6a8" stroke-width="5"/>
   <rect x="0" y="0" width="200" height="160" rx="18" fill="${st.wet>Date.now()?'#6fae45':'#8ccb5a'}" stroke="#5f9a3c" stroke-width="3" stroke-dasharray="8 6"/>`;
-  if(!st.subject){o+=`<circle cx="60" cy="118" r="10" fill="#7a4b25" opacity=".4"/><circle cx="140" cy="118" r="10" fill="#7a4b25" opacity=".4"/><text x="100" y="70" text-anchor="middle" font-family="Jua,sans-serif" font-size="15" fill="#3f7a2c" opacity=".7">빈 과수원 터</text>`;return o}
+  if(!st.subject){o+=`<circle cx="60" cy="118" r="10" fill="#7a4b25" opacity=".4"/><circle cx="140" cy="118" r="10" fill="#7a4b25" opacity=".4"/><text x="100" y="70" text-anchor="middle" font-family="Jua,sans-serif" font-size="15" fill="#3f7a2c" opacity=".7">${L.fieldOrchard}</text>`;return o}
   [[60,130],[140,130]].forEach(([x,y],k)=>{
     o+=`<ellipse cx="${x}" cy="${y+4}" rx="26" ry="7" fill="rgba(0,0,0,.15)"/>`;
     if(s===0){o+=`<g class="sway"><path d="M${x} ${y} V${y-30}" stroke="#7a4b25" stroke-width="4"/><ellipse cx="${x-7}" cy="${y-30}" rx="8" ry="4" fill="#7fcf55"/><ellipse cx="${x+7}" cy="${y-34}" rx="8" ry="4" fill="#7fcf55"/></g>`;return}
@@ -345,7 +426,7 @@ function drawOrchard(st,s){
     if(s===4)[[-14,-22],[12,-32],[18,-6],[-20,0],[0,-12],[-4,-40]].forEach(d=>o+=`<circle cx="${x+d[0]}" cy="${y-h+d[1]}" r="6" fill="#e2483a"/><circle cx="${x+d[0]-2}" cy="${y-h+d[1]-2}" r="1.6" fill="#fff" opacity=".7"/>`);
     o+='</g>';
   });
-  if(s===4)o+=sparkles([[30,40],[170,30],[100,20]])+readyBubble(160,-44,'수확');
+  if(s===4)o+=sparkles([[30,40],[170,30],[100,20]])+readyBubble(160,-44,TYPE.orchard.done);
   return o;
 }
 function duck(x,y,sc,col,flip){
@@ -362,12 +443,12 @@ function drawDuck(st,s){
   o+=`<rect x="0" y="0" width="240" height="5" fill="#a8703f"/><rect x="0" y="143" width="240" height="5" fill="#a8703f"/>`;
   // nest
   o+=`<ellipse cx="55" cy="100" rx="30" ry="12" fill="#d9b777" stroke="#a87e22" stroke-width="2"/>`;
-  if(!st.subject){o+=`<text x="60" y="60" text-anchor="middle" font-family="Jua,sans-serif" font-size="14" fill="#3f7a2c" opacity=".75">빈 사육장</text>`;return o}
+  if(!st.subject){o+=`<text x="60" y="60" text-anchor="middle" font-family="Jua,sans-serif" font-size="14" fill="#3f7a2c" opacity=".75">${L.fieldDuck}</text>`;return o}
   if(s===0)o+=`<g class="wiggle"><ellipse cx="55" cy="88" rx="11" ry="14" fill="#fffbef" stroke="#c9b48a" stroke-width="2"/></g>`;
   if(s===1)o+=`<path d="M42 96 l6 -8 5 6 5 -7 5 7 5 -6 3 8z" fill="#fffbef" stroke="#c9b48a" stroke-width="1.5"/><g class="bob">${duck(56,84,.6,'#ffe05a')}</g>`;
   if(s===2)o+=`<g class="bob">${duck(48,92,.7,'#ffe05a')}</g><g class="bob" style="animation-delay:.5s">${duck(90,110,.7,'#ffe05a',true)}</g>`;
   if(s===3)o+=`<g class="swim"><g class="bob">${duck(140,80,1,'#e9dfa0')}</g></g><g class="bob">${duck(60,92,.75,'#f2e27a')}</g>`;
-  if(s===4)o+=`<g class="swim"><g class="bob">${duck(140,78,1.3,'#ffffff')}</g></g><g class="bob" style="animation-delay:.4s">${duck(58,90,1.1,'#ffffff',true)}</g>`+sparkles([[110,40],[200,110],[30,60]])+readyBubble(190,-44,'사육 완료');
+  if(s===4)o+=`<g class="swim"><g class="bob">${duck(140,78,1.3,'#ffffff')}</g></g><g class="bob" style="animation-delay:.4s">${duck(58,90,1.1,'#ffffff',true)}</g>`+sparkles([[110,40],[200,110],[30,60]])+readyBubble(190,-44,TYPE.duck.done);
   return o;
 }
 function render(){
@@ -419,33 +500,33 @@ function toast(msg){const t=document.createElement('div');t.className='toast';t.
 /* ---------- game actions ---------- */
 function care(id,res){
   const z=zdef(id),st=S.zones[id],t=TYPE[z.type];
-  if(!st.subject){toast('먼저 이 '+t.label+'에 과목을 연결하세요');return false}
-  if(res!=='water'&&t.feed!==res){toast(t.label+'에는 '+RES[t.feed].ic+' '+RES[t.feed].n+'를 사용해요');return false}
-  if(st.growth>=MAX){toast('다 자랐어요! 🧺 '+t.done+'를 해 주세요');return false}
-  if(S.res[res]<=0){toast(RES[res].ic+' '+RES[res].n+'이(가) 없어요. 과제나 할 일을 완료해 얻으세요');return false}
+  if(!st.subject){toast(L.needSubjectZone(t.label));return false}
+  if(res!=='water'&&t.feed!==res){toast(L.wrongRes(t.label,RES[t.feed].ic,RES[t.feed].n));return false}
+  if(st.growth>=MAX){toast(L.grownDone(t.done));return false}
+  if(S.res[res]<=0){toast(L.noRes(RES[res].ic,RES[res].n));return false}
   const before=stageOf(st.growth);
   S.res[res]--;st.growth=Math.min(MAX,st.growth+GAIN[res]);
   if(res==='water')st.wet=Date.now()+4000;
   walkTo(z);drops(z,RES[res].ic);
   const after=stageOf(st.growth);
   save();render();refreshPanel();
-  setTimeout(()=>{floatText(z,'+'+GAIN[res]+' 성장','#c9ef9f');if(after>before)toast(t.label+' 「'+st.subject.name+'」 → '+t.stages[after]+'(으)로 자랐어요!');},300);
+  setTimeout(()=>{floatText(z,L.growFloat(GAIN[res]),'#c9ef9f');if(after>before)toast(L.stageUp(t.label,st.subject.name,t.stages[after]));},300);
   if(res==='water')setTimeout(()=>{render()},4100);
   return true;
 }
 function harvest(id){
   const z=zdef(id),st=S.zones[id],t=TYPE[z.type];
-  if(!st.subject){toast('먼저 과목을 연결하세요');return}
-  if(st.growth<MAX){toast('아직 자라는 중이에요 ('+t.stages[stageOf(st.growth)]+')');return}
+  if(!st.subject){toast(L.needSubject);return}
+  if(st.growth<MAX){toast(L.stillGrowing(t.stages[stageOf(st.growth)]));return}
   st.growth=0;st.count=(st.count||0)+1;
   if(z.type==='duck')S.totals.duck++;else S.totals.harvest++;
-  walkTo(z);floatText(z,z.type==='duck'?'🦆 사육 완료!':(z.type==='garden'?'🍅':'🍎')+' 수확!','#ffe27a');
-  toast(z.type==='duck'?'오리 사육 완료! 새 알을 들였어요':t.crop+'를 수확했어요! 새로 심었어요');
+  walkTo(z);floatText(z,z.type==='duck'?L.floatDuck:L.floatHarvest(z.type==='garden'?'🍅':'🍎'),'#ffe27a');
+  toast(z.type==='duck'?L.toastDuck:L.toastHarvest(t.crop));
   save();render();refreshPanel();
 }
 function reward(z,kind){
-  if(kind==='todo'){S.res.water+=1;floatText(z,'+1 💧','#bfe6f5');toast('할 일 완료! 💧 물 +1');}
-  else{S.res.water+=2;S.res.compost+=1;S.res.feed+=1;floatText(z,'+2💧 +1🍂 +1🌽','#ffe27a');toast('과제 완료! 💧+2 🍂+1 🌽+1');}
+  if(kind==='todo'){S.res.water+=1;floatText(z,'+1 💧','#bfe6f5');toast(L.rewardTodo);}
+  else{S.res.water+=2;S.res.compost+=1;S.res.feed+=1;floatText(z,'+2💧 +1🍂 +1🌽','#ffe27a');toast(L.rewardAssign);}
 }
 
 /* ---------- tools ---------- */
@@ -455,7 +536,7 @@ document.querySelectorAll('.tool').forEach(b=>b.addEventListener('click',()=>{
   document.body.className='tool-'+tool;
   const ft={hand:'',water:'💧',compost:'🍂',feed:'🌽',harvest:'🧺'}[tool];
   $('#farmerTool').innerHTML=ft?`<text font-size="18">${ft}</text>`:'';
-  if(tool!=='hand')toast({water:'물뿌리개',compost:'퇴비',feed:'사료',harvest:'수확 바구니'}[tool]+'를 들었어요. 구역을 클릭하세요');
+  if(tool!=='hand')toast(L.toolPick(L.toolItems[tool]));
 }));
 function useZone(id){
   if(tool==='hand'){walkTo(zdef(id));openPanel(id)}
@@ -476,44 +557,44 @@ function refreshPanel(){if(openId)renderPanel()}
 function renderPanel(){
   const z=zdef(openId),st=S.zones[openId],t=TYPE[z.type],sub=st.subject,p=$('#panel');
   if(!sub){
-    p.innerHTML=`<div class="ph"><div class="type">${t.ic} ${t.label}</div><h2>빈 ${t.label}</h2><button class="close" data-act="close" aria-label="닫기">✕</button></div>
-    <div class="pb"><p class="hint">이 ${t.label}에 연결할 과목을 등록하세요. 과목의 과제와 할 일을 완료하면 이곳의 ${t.label==='오리 사육장'?'오리':'작물'}을 키울 자원을 얻어요.</p>
-    <form class="form" data-form="subject"><input type="text" name="name" placeholder="과목 이름" required maxlength="40"><button class="btn primary">과목 연결</button></form></div>`;
+    p.innerHTML=`<div class="ph"><div class="type">${t.ic} ${t.label}</div><h2>${esc(L.emptyH2(t.label))}</h2><button class="close" data-act="close" aria-label="${L.close}">✕</button></div>
+    <div class="pb"><p class="hint">${esc(L.emptyHint(t.label,z.type==='duck'))}</p>
+    <form class="form" data-form="subject"><input type="text" name="name" placeholder="${L.phSubject}" required maxlength="40"><button class="btn primary">${L.btnLink}</button></form></div>`;
     return;
   }
   const s=stageOf(st.growth);
   const ready=st.growth>=MAX;
-  const tabs=[['assign','과제'],['todo','오늘 할 일'],['memo','요구사항 메모'],['mat','자료'],['set','과목 설정']];
+  const tabs=['assign','todo','memo','mat','set'].map(k=>[k,L.tabs[k]]);
   let body='';
   if(tab==='assign'){
     const list=[...sub.assignments].sort((a,b)=>(a.done-b.done)||((a.due||'9999')<(b.due||'9999')?-1:1));
-    body=`<p class="hint">과제를 완료하면 💧 물 2 · 🍂 퇴비 1 · 🌽 사료 1을 얻어요.</p>
-    <form class="form" data-form="assign"><input type="text" name="title" placeholder="과제 이름" required maxlength="80"><input type="date" name="due" aria-label="마감일"><button class="btn primary">등록</button></form>
-    ${list.length?'<ul class="list">'+list.map(a=>{const n=dday(a.due);return `<li class="${a.done?'done':''}"><input type="checkbox" data-act="toggleA" data-id="${a.id}" ${a.done?'checked':''} aria-label="완료"><span class="t">${esc(a.title)}<span class="sub">${a.due?'마감 '+a.due:'마감일 없음'}</span></span>${a.due&&!a.done?`<span class="dday ${ddCls(n)}">${ddText(n)}</span>`:''}<button class="del" data-act="delA" data-id="${a.id}" aria-label="삭제">🗑</button></li>`}).join('')+'</ul>':'<div class="empty">등록된 과제가 없어요</div>'}`;
+    body=`<p class="hint">${L.assignHint}</p>
+    <form class="form" data-form="assign"><input type="text" name="title" placeholder="${L.phAssign}" required maxlength="80"><input type="date" name="due" aria-label="${L.ariaDue}"><button class="btn primary">${L.btnRegister}</button></form>
+    ${list.length?'<ul class="list">'+list.map(a=>{const n=dday(a.due);return `<li class="${a.done?'done':''}"><input type="checkbox" data-act="toggleA" data-id="${a.id}" ${a.done?'checked':''} aria-label="${L.ariaDone}"><span class="t">${esc(a.title)}<span class="sub">${a.due?L.due(a.due):L.noDue}</span></span>${a.due&&!a.done?`<span class="dday ${ddCls(n)}">${ddText(n)}</span>`:''}<button class="del" data-act="delA" data-id="${a.id}" aria-label="${L.ariaDel}">🗑</button></li>`}).join('')+'</ul>':`<div class="empty">${L.emptyAssign}</div>`}`;
   }else if(tab==='todo'){
     const today=todayStr();
     const td=sub.todos.filter(x=>x.date===today), prev=sub.todos.filter(x=>x.date!==today&&!x.done);
-    const li=x=>`<li class="${x.done?'done':''}"><input type="checkbox" data-act="toggleT" data-id="${x.id}" ${x.done?'checked':''} aria-label="완료"><span class="t">${esc(x.text)}${x.date!==today?`<span class="sub">${x.date}에 등록</span>`:''}</span><button class="del" data-act="delT" data-id="${x.id}" aria-label="삭제">🗑</button></li>`;
-    body=`<p class="hint">오늘(${today}) 할 일을 완료하면 💧 물 1을 얻어요.</p>
-    <form class="form" data-form="todo"><input type="text" name="text" placeholder="오늘 할 일" required maxlength="80"><button class="btn primary">추가</button></form>
-    ${td.length?'<ul class="list">'+td.map(li).join('')+'</ul>':'<div class="empty">오늘 할 일이 없어요</div>'}
-    ${prev.length?'<h3>이전에 등록한 미완료 할 일</h3><ul class="list">'+prev.map(li).join('')+'</ul>':''}`;
+    const li=x=>`<li class="${x.done?'done':''}"><input type="checkbox" data-act="toggleT" data-id="${x.id}" ${x.done?'checked':''} aria-label="${L.ariaDone}"><span class="t">${esc(x.text)}${x.date!==today?`<span class="sub">${L.todoAdded(x.date)}</span>`:''}</span><button class="del" data-act="delT" data-id="${x.id}" aria-label="${L.ariaDel}">🗑</button></li>`;
+    body=`<p class="hint">${L.todoHint(today)}</p>
+    <form class="form" data-form="todo"><input type="text" name="text" placeholder="${L.phTodo}" required maxlength="80"><button class="btn primary">${L.btnAdd}</button></form>
+    ${td.length?'<ul class="list">'+td.map(li).join('')+'</ul>':`<div class="empty">${L.emptyTodo}</div>`}
+    ${prev.length?`<h3>${L.prevTodo}</h3><ul class="list">`+prev.map(li).join('')+'</ul>':''}`;
   }else if(tab==='memo'){
-    body=`<p class="hint">과제 요구사항을 적어 두세요. 입력하면 자동 저장돼요.</p><textarea data-memo placeholder="예: 분량, 형식, 제출 방법 등">${esc(sub.memo)}</textarea>`;
+    body=`<p class="hint">${L.memoHint}</p><textarea data-memo placeholder="${L.phMemo}">${esc(sub.memo)}</textarea>`;
   }else if(tab==='mat'){
-    body=`<form class="form" data-form="mat"><input type="text" name="name" placeholder="자료 이름" required maxlength="80"><input type="text" name="url" placeholder="링크 (https://…)" inputmode="url"><button class="btn primary">등록</button></form>
-    ${sub.materials.length?'<ul class="list">'+sub.materials.map(m=>`<li><span class="t">📎 ${esc(m.name)}${m.url?`<span class="sub"><a class="mat" href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${esc(m.url)}</a></span>`:''}</span><button class="del" data-act="delM" data-id="${m.id}" aria-label="삭제">🗑</button></li>`).join('')+'</ul>':'<div class="empty">등록된 자료가 없어요</div>'}`;
+    body=`<form class="form" data-form="mat"><input type="text" name="name" placeholder="${L.phMatName}" required maxlength="80"><input type="text" name="url" placeholder="${L.phMatUrl}" inputmode="url"><button class="btn primary">${L.btnRegister}</button></form>
+    ${sub.materials.length?'<ul class="list">'+sub.materials.map(m=>`<li><span class="t">📎 ${esc(m.name)}${m.url?`<span class="sub"><a class="mat" href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${esc(m.url)}</a></span>`:''}</span><button class="del" data-act="delM" data-id="${m.id}" aria-label="${L.ariaDel}">🗑</button></li>`).join('')+'</ul>':`<div class="empty">${L.emptyMat}</div>`}`;
   }else{
-    body=`<h3>과목 이름 바꾸기</h3><form class="form" data-form="rename"><input type="text" name="name" value="${esc(sub.name)}" required maxlength="40"><button class="btn">저장</button></form>
-    <h3>이 구역의 기록</h3><p class="hint">${t.done} ${st.count||0}회</p>
-    <h3>과목 연결 해제</h3><p class="hint">이 과목의 과제·할 일·메모·자료와 성장 상태가 지워지고 빈 ${t.label}로 돌아가요.</p><button class="btn" data-act="unlink">연결 해제</button>`;
+    body=`<h3>${L.renameH}</h3><form class="form" data-form="rename"><input type="text" name="name" value="${esc(sub.name)}" required maxlength="40"><button class="btn">${L.btnSave}</button></form>
+    <h3>${L.recordH}</h3><p class="hint">${esc(L.recordTxt(t.done,st.count||0))}</p>
+    <h3>${L.unlinkH}</h3><p class="hint">${esc(L.unlinkHint(t.label))}</p><button class="btn" data-act="unlink">${L.btnUnlink}</button>`;
   }
-  p.innerHTML=`<div class="ph"><div class="type">${t.ic} ${t.label} · ${t.crop} 키우는 중</div><h2>${esc(sub.name)}</h2><button class="close" data-act="close" aria-label="닫기">✕</button>
-    <div class="stage"><span>단계: <b>${t.stages[s]}</b> (${s+1}/5)</span><span>성장 ${st.growth}/${MAX}</span></div>
+  p.innerHTML=`<div class="ph"><div class="type">${t.ic} ${t.label} · ${t.grow}</div><h2>${esc(sub.name)}</h2><button class="close" data-act="close" aria-label="${L.close}">✕</button>
+    <div class="stage"><span>${L.stageLbl}: <b>${t.stages[s]}</b> (${s+1}/5)</span><span>${L.growthLbl} ${st.growth}/${MAX}</span></div>
     <div class="bar"><i style="width:${st.growth/MAX*100}%"></i></div>
     <div class="care">
-      <button class="btn" data-act="care" data-res="water" ${ready?'disabled':''}>💧 ${z.type==='duck'?'물 갈아주기':'물 주기'} (${S.res.water})</button>
-      <button class="btn" data-act="care" data-res="${t.feed}" ${ready?'disabled':''}>${RES[t.feed].ic} ${t.feed==='feed'?'사료 주기':'퇴비 주기'} (${S.res[t.feed]})</button>
+      <button class="btn" data-act="care" data-res="water" ${ready?'disabled':''}>💧 ${L.waterBtn(z.type==='duck')} (${S.res.water})</button>
+      <button class="btn" data-act="care" data-res="${t.feed}" ${ready?'disabled':''}>${RES[t.feed].ic} ${L.feedBtn(t.feed==='feed')} (${S.res[t.feed]})</button>
       <button class="btn green" data-act="harvest" ${ready?'':'disabled'}>🧺 ${t.done}</button>
     </div></div>
     <div class="tabs">${tabs.map(([k,l])=>`<button class="tab ${tab===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div>
@@ -531,21 +612,21 @@ panel.addEventListener('click',e=>{
   const id=b.dataset.id;
   if(act==='toggleA'){const a=sub.assignments.find(x=>x.id===id);a.done=b.checked;if(a.done&&!a.rewarded){a.rewarded=true;reward(z,'assign')}}
   if(act==='toggleT'){const a=sub.todos.find(x=>x.id===id);a.done=b.checked;if(a.done&&!a.rewarded){a.rewarded=true;reward(z,'todo')}}
-  if(act==='delA'&&confirm('이 과제를 삭제할까요?'))sub.assignments=sub.assignments.filter(x=>x.id!==id);
+  if(act==='delA'&&confirm(L.confirmDelA))sub.assignments=sub.assignments.filter(x=>x.id!==id);
   if(act==='delT')sub.todos=sub.todos.filter(x=>x.id!==id);
   if(act==='delM')sub.materials=sub.materials.filter(x=>x.id!==id);
-  if(act==='unlink'){if(!confirm('「'+sub.name+'」 과목 연결을 해제할까요? 이 구역의 기록이 모두 지워져요.'))return;st.subject=null;st.growth=0;st.count=0;tab='assign'}
+  if(act==='unlink'){if(!confirm(L.confirmUnlink(sub.name)))return;st.subject=null;st.growth=0;st.count=0;tab='assign'}
   save();render();renderPanel();
 });
 panel.addEventListener('submit',e=>{
   e.preventDefault();const f=e.target,kind=f.dataset.form,st=S.zones[openId],fd=new FormData(f);
   const v=k=>String(fd.get(k)||'').trim();
-  if(kind==='subject'){if(!v('name'))return;st.subject={name:v('name'),assignments:[],todos:[],memo:'',materials:[]};st.growth=0;tab='assign';toast('「'+v('name')+'」 과목을 '+TYPE[zdef(openId).type].label+'에 연결했어요')}
+  if(kind==='subject'){if(!v('name'))return;st.subject={name:v('name'),assignments:[],todos:[],memo:'',materials:[]};st.growth=0;tab='assign';toast(L.linked(v('name'),TYPE[zdef(openId).type].label))}
   const sub=st.subject;if(!sub)return;
   if(kind==='assign'&&v('title'))sub.assignments.push({id:uid(),title:v('title'),due:v('due'),done:false});
   if(kind==='todo'&&v('text'))sub.todos.push({id:uid(),text:v('text'),date:todayStr(),done:false});
   if(kind==='mat'&&v('name')){let u=v('url');if(u&&!/^https?:\/\//i.test(u))u='https://'+u;sub.materials.push({id:uid(),name:v('name'),url:u})}
-  if(kind==='rename'&&v('name')){sub.name=v('name');toast('과목 이름을 바꿨어요')}
+  if(kind==='rename'&&v('name')){sub.name=v('name');toast(L.renamed)}
   save();render();renderPanel();
   const first=$('#panel .pb input[type=text]');if(first&&kind!=='rename')first.focus();
 });
@@ -575,24 +656,22 @@ const GUIDE={
     note:'⏱ Thời gian trải nghiệm khoảng 4 phút. Thu hoạch xong, hãy quay lại form khảo sát.',
     start:'Bắt đầu', reopen:'❓ Hướng dẫn'},
 };
-let guideLang='ko';
 function renderGuide(){
-  const L=GUIDE[guideLang];
-  $('#gPaper').lang=guideLang;
-  $('#gTitle').textContent=L.title;
-  const ctx=$('#gCtx');ctx.replaceChildren(L.ctx[0],document.createElement('br'),L.ctx[1]);
-  $('#gSub').textContent=L.sub;
-  $('#gSteps').replaceChildren(...L.steps.map(([ic,txt],i)=>{
+  const G=GUIDE[lang];
+  $('#gPaper').lang=lang;
+  $('#gTitle').textContent=G.title;
+  const ctx=$('#gCtx');ctx.replaceChildren(G.ctx[0],document.createElement('br'),G.ctx[1]);
+  $('#gSub').textContent=G.sub;
+  $('#gSteps').replaceChildren(...G.steps.map(([ic,txt],i)=>{
     const li=document.createElement('li');
     const n=document.createElement('span');n.className='gnum';n.textContent=i+1;
     const e=document.createElement('span');e.className='gic';e.textContent=ic;
     const t=document.createElement('span');t.textContent=txt;
     li.append(n,e,t);return li;
   }));
-  $('#gNote').textContent=L.note;
-  $('#helpClose').textContent=L.start;
-  const hb=$('#helpBtn');hb.textContent=L.reopen;hb.lang=guideLang;hb.title=L.reopen.replace('❓ ','');
-  document.querySelectorAll('.glang [data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===guideLang)));
+  $('#gNote').textContent=G.note;
+  $('#helpClose').textContent=G.start;
+  const hb=$('#helpBtn');hb.textContent=G.reopen;hb.title=G.reopen.replace('❓ ','');
 }
 const GAME_PARTS=['#hud','#farmWrap','#tools','#panel','#toasts'];
 function openHelp(){
@@ -608,7 +687,22 @@ function closeHelp(){
 }
 $('#helpBtn').onclick=openHelp;
 $('#helpClose').onclick=closeHelp;
-document.querySelectorAll('.glang [data-lang]').forEach(b=>b.addEventListener('click',()=>{guideLang=b.dataset.lang;renderGuide()}));
+/* ---------- language switch (HUD and guide toggles stay in sync) ---------- */
+function applyStatic(){
+  document.documentElement.lang=lang;document.title=L.title;
+  document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=L[e.dataset.i18n]);
+  document.querySelectorAll('[data-i18n-title]').forEach(e=>e.title=L[e.dataset.i18nTitle]);
+  const hs=$('#houseSign'),bg=$('#houseSignBg');hs.textContent=L.houseSign;
+  const w=lang==='vi'?128:74;bg.setAttribute('width',w);bg.setAttribute('x',75-w/2);
+  document.querySelectorAll('.glang [data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+}
+function setLang(l){
+  if(l===lang)return;lang=l;
+  try{localStorage.setItem(LANG_KEY,l)}catch(e){}
+  applyLangData();applyStatic();render();refreshPanel();renderGuide();
+}
+document.querySelectorAll('.glang [data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+applyStatic();
 openHelp();
 
 render();
