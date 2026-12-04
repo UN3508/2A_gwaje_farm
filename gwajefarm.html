@@ -271,7 +271,8 @@ const TYPE={
   duck:{label:'오리 사육장',ic:'🦆',stages:['알','갓 부화한 새끼','아기 오리','청년 오리','다 자란 오리'],feed:'feed',done:'사육 완료',crop:'오리'},
 };
 const RES={water:{ic:'💧',n:'물'},compost:{ic:'🍂',n:'퇴비'},feed:{ic:'🌽',n:'사료'}};
-const GAIN={water:1,compost:2,feed:2};
+// One compost (garden/orchard) or one feed (duck) grows the zone straight to harvestable.
+const GAIN={water:1,compost:MAX,feed:MAX};
 
 /* ---------- i18n (UI text only; game logic unchanged) ---------- */
 const TYPE_TXT={
@@ -505,12 +506,13 @@ function care(id,res){
   if(st.growth>=MAX){toast(L.grownDone(t.done));return false}
   if(S.res[res]<=0){toast(L.noRes(RES[res].ic,RES[res].n));return false}
   const before=stageOf(st.growth);
-  S.res[res]--;st.growth=Math.min(MAX,st.growth+GAIN[res]);
+  const gained=Math.min(MAX,st.growth+GAIN[res])-st.growth;
+  S.res[res]--;st.growth+=gained;
   if(res==='water')st.wet=Date.now()+4000;
   walkTo(z);drops(z,RES[res].ic);
   const after=stageOf(st.growth);
   save();render();refreshPanel();
-  setTimeout(()=>{floatText(z,L.growFloat(GAIN[res]),'#c9ef9f');if(after>before)toast(L.stageUp(t.label,st.subject.name,t.stages[after]));},300);
+  setTimeout(()=>{floatText(z,L.growFloat(gained),'#c9ef9f');if(after>before)toast(L.stageUp(t.label,st.subject.name,t.stages[after]));},300);
   if(res==='water')setTimeout(()=>{render()},4100);
   return true;
 }
