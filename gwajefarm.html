@@ -353,11 +353,11 @@ applyLangData();
 
 function fresh(){const z={};ZONES.forEach(d=>z[d.id]={subject:null,growth:0,count:0,wet:0});
   return {res:{water:0,compost:0,feed:0},totals:{harvest:0,duck:0},zones:z,seenHelp:false};}
-let S;
-try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
-if(!S||!S.zones)S=fresh();
-ZONES.forEach(d=>{if(!S.zones[d.id])S.zones[d.id]={subject:null,growth:0,count:0,wet:0}});
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+// Every page load starts a fresh farm: game progress is kept in memory only and never persisted.
+// Remove progress saved by earlier versions so it cannot leak into a new session.
+try{localStorage.removeItem(KEY)}catch(e){}
+let S=fresh();
+function save(){}
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
